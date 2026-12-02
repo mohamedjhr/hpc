@@ -3,8 +3,97 @@
 <title>The December 30-Day Challenge · Her Property Co</title>
 <meta name="description" content="Start the Airbnb business in Morocco you’ve been thinking about before 2027 begins.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="styles.css"></head>
-<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<link rel="stylesheet" href="styles.css"><style>
+html {scroll-padding-top: 5rem;}
+body {overflow-x: clip;}
+.challenge-countdown {
+  --countdown-color: #fba46a;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  justify-content: center;
+  align-items: center;
+  gap: .75rem 1.15rem;
+  padding: .8rem 1rem;
+  background: var(--countdown-color);
+  box-shadow: 0 4px 18px color-mix(in srgb, var(--countdown-color) 55%, transparent);
+  color: #fff;
+  text-align: center;
+}
+#challenge-countdown-label {font-weight: 500;}
+.challenge-countdown__values {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(.25rem, 1vw, .55rem);
+}
+.challenge-countdown__box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .25em;
+  padding: .25rem clamp(.3rem, 1vw, .55rem);
+  border-radius: .65rem;
+  background: #ffb985;
+  color: #fff;
+  font-size: .8rem;
+  line-height: 1.15;
+}
+.challenge-countdown__box strong {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 36rem) {
+  html {scroll-padding-top: 3.5rem;}
+  .challenge-countdown {
+    gap: clamp(.2rem, 1.4vw, .65rem);
+    padding: .6rem .25rem;
+    font-size: clamp(.72rem, 3.4vw, .95rem);
+  }
+  .challenge-countdown__values {grid-template-columns: repeat(4, auto); gap: .2rem;}
+  .challenge-countdown__box {gap: .15em; padding: .25rem .25rem; font-size: clamp(.65rem, 2.7vw, .8rem);}
+  .challenge-countdown__box strong {font-size: clamp(.8rem, 3.5vw, 1rem);}
+}
+</style>
+</head>
+<body>
+<div class="challenge-countdown">
+  <span id="challenge-countdown-label">The challenge starts in</span>
+  <div class="challenge-countdown__values" role="timer" aria-labelledby="challenge-countdown-label">
+    <span class="challenge-countdown__box"><strong>00</strong> days</span>
+    <span class="challenge-countdown__box"><strong>00</strong> h</span>
+    <span class="challenge-countdown__box"><strong>00</strong> min</span>
+    <span class="challenge-countdown__box"><strong>00</strong> sec</span>
+  </div>
+</div>
+<script>
+(() => {
+  // UTC offset for the challenge location on 7 December. Brussels uses +01:00.
+  const utcOffset = '+01:00';
+  const deadline = Date.parse('2026-12-07T00:00:00' + utcOffset);
+  const numbers = document.querySelectorAll('.challenge-countdown__box strong');
+
+  function updateCountdown() {
+    const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+    const values = [
+      Math.floor(remaining / 86400),
+      Math.floor(remaining / 3600) % 24,
+      Math.floor(remaining / 60) % 60,
+      remaining % 60
+    ];
+    numbers.forEach((number, i) => {
+      number.textContent = String(values[i]).padStart(2, '0');
+    });
+    if (remaining > 0) setTimeout(updateCountdown, 1000 - Date.now() % 1000);
+  }
+
+  updateCountdown();
+})();
+</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
 <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></symbol>
 <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 7h10M9 12h10M9 17h10M5 7h.01M5 12h.01M5 17h.01"/></symbol>
