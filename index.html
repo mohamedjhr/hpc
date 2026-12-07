@@ -68,7 +68,7 @@ body {overflow-x: clip;}
 </head>
 <body>
 <div class="challenge-countdown">
-  <span id="challenge-countdown-label">The challenge starts in</span>
+  <span id="challenge-countdown-label">We’ve started! You can still join us until:</span>
   <div class="challenge-countdown__values" role="timer" aria-labelledby="challenge-countdown-label">
     <span class="challenge-countdown__box"><strong>00</strong> days</span>
     <span class="challenge-countdown__box"><strong>00</strong> h</span>
@@ -80,7 +80,7 @@ body {overflow-x: clip;}
 (() => {
   // UTC offset for the challenge location on 7 December. Brussels uses +01:00.
   const utcOffset = '+01:00';
-  const deadline = Date.parse('2026-12-07T00:00:00' + utcOffset);
+  const deadline = Date.parse('2026-12-14T00:00:00' + utcOffset);
   const numbers = document.querySelectorAll('.challenge-countdown__box strong');
 
   function updateCountdown() {
